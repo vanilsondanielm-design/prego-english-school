@@ -38,7 +38,8 @@ const menu=document.getElementById('menu'),links=document.getElementById('navlin
 document.getElementById('year').textContent=new Date().getFullYear();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 let photoData='';
-const photoInput=document.getElementById('photo');\nphotoInput.addEventListener('change',()=>{const file=photoInput.files&&photoInput.files[0];if(!file){photoData='';return}if(!file.type.startsWith('image/')){alert('Selecciona um ficheiro de imagem.');photoInput.value='';return}const reader=new FileReader();reader.onload=()=>{photoData=reader.result;const preview=document.getElementById('photoPreview');preview.src=photoData;preview.style.display='block'};reader.readAsDataURL(file)});
+const photoInput=document.getElementById('photo');
+photoInput.addEventListener('change',()=>{const file=photoInput.files&&photoInput.files[0];if(!file){photoData='';return}if(!file.type.startsWith('image/')){alert('Selecciona um ficheiro de imagem.');photoInput.value='';return}const reader=new FileReader();reader.onload=()=>{photoData=reader.result;const preview=document.getElementById('photoPreview');preview.src=photoData;preview.style.display='block'};reader.readAsDataURL(file)});
 const val=id=>document.getElementById(id).value.trim();
 function data(){return {name:val('name'),birth:val('birth'),phone:val('phone'),guardian:val('guardian'),level:val('level'),schedule:val('schedule'),notes:val('notes')}}
 function valid(){if(!document.getElementById('enrollForm').reportValidity())return false;return true}
